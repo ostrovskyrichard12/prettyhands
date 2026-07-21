@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Pretty Hands | Luxusné Nechtové Štúdio Liptovský Mikuláš</title>
+    <meta name="description" content="Pretty Hands - Profesionálna manikúra a gélové nechty v centre Liptovského Mikuláša. Doprajte svojim rukám prvotriednu starostlivosť a elegantný dizajn.">
+    <meta name="keywords" content="manikura, gelove nechty, nechtove studio, Liptovsky Mikulas, Pretty Hands, starostlivost o ruky">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="Pretty Hands | Luxusné Nechtové Štúdio">
+    <meta property="og:description" content="Profesionálne nechtové štúdio v Liptovskom Mikuláši na Námestí osloboditeľov.">
+    <meta property="og:type" content="website">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- CSS VARIABLES & THEME --- */
+        :root {
+            --primary: #d4af37; /* Warm Champagne Gold */
+            --primary-light: #f3e5ab;
+            --bg-dark: #0f1115; /* Obsidian Luxury */
+            --bg-card: #181b22;
+            --bg-card-hover: #222630;
+            --text-light: #f8f9fa;
+            --text-muted: #a0a5b5;
+            --accent: #e8a598; /* Soft Rose Dust */
+            --font-heading: 'Cormorant Garamond', serif;
+            --font-body: 'Montserrat', sans-serif;
+            --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* --- BASE STYLES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: var(--font-heading);
+            letter-spacing: 1px;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section-padding {
+            padding: 6rem 0;
+        }
+
+        .text-center { text-align: center; }
+        .text-gold { color: var(--primary); }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            color: var(--text-light);
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        /* --- BUTTONS --- */
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.2rem;
+            border-radius: 50px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: var(--transition);
+            cursor: pointer;
+            border: 1px solid transparent;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #d4af37, #aa820a);
+            color: #000;
+            box-shadow: 0 10px 20px rgba(212, 175, 55, 0.2);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(212, 175, 55, 0.35);
+        }
+
+        .btn-outline {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: transparent;
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: #000;
+        }
+
+        /* --- NAVIGATION --- */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1.5rem 0;
+            transition: var(--transition);
+            background: rgba(15, 17, 21, 0.85);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .navbar-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-light);
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            transition: var(--transition);
+            color: var(--text-light);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            min-height: 700px;
+            display: flex;
+            align-items: center;
+            position: relative;
+            background: linear-gradient(to right, rgba(15, 17, 21, 0.95), rgba(15, 17, 21, 0.6)), 
+                        url('https://images.unsplash.com/photo-1604654894610-df63bc536371?q=80&w=1920&auto=format&fit=crop') center/cover no-repeat;
+        }
+
+        .hero-content {
+            max-width: 650px;
+        }
+
+        .hero-subtitle {
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+            font-weight: 300;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        /* --- ABOUT SECTION --- */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            filter: brightness(0.9);
+        }
+
+        .about-badge {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(24, 27, 34, 0.9);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border: 1px solid var(--primary);
+            backdrop-filter: blur(5px);
+            text-align: center;
+        }
+
+        .about-badge .number {
+            font-size: 2.5rem;
+            font-family: var(--font-heading);
+            color: var(--primary);
+            display: block;
+            line-height: 1;
+        }
+
+        .about-badge .text {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+        }
+
+        /* --- SERVICES SECTION --- */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 2.5rem 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            background: var(--bg-card-hover);
+            border-color: rgba(212, 175, 55, 0.3);
+        }
+
+        .service-icon {
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .service-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            font-weight: 300;
+        }
+
+        /* --- WHY CHOOSE US --- */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .feature-item {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .feature-item i {
+            font-size: 2rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .feature-item h4 {
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .feature-item p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* --- REVIEWS SECTION --- */
+        .reviews-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .review-card {
+            background: var(--bg-card);
+            padding: 3rem;
+            border-radius: 12px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            text-align: center;
+            position: relative;
+        }
+
+        .review-stars {
+            color: var(--primary);
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .review-text {
+            font-size: 1.25rem;
+            font-style: italic;
+            margin-bottom: 2rem;
+            color: var(--text-light);
+        }
+
+        .review-author {
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        .review-source {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 0.2rem;
+        }
+
+        /* --- GALLERY SECTION --- */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            aspect-ratio: 1/1;
+            background: var(--bg-card);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.08);
+        }
+
+        /* --- CONTACT SECTION --- */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .info-card {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.5rem;
+            background: var(--bg-card);
+            padding: 1.5rem;
+            border-radius: 8px;
+        }
+
+        .info-card i {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-top: 0.2rem;
+        }
+
+        .info-card h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .info-card p, .info-card a {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .map-wrapper {
+            width: 100%;
+            height: 100%;
+            min-height: 350px;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1fr solid rgba(255, 255, 255, 0.1);
+        }
+
+        .map-wrapper iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: #090a0c;
+            padding: 4rem 0 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.03);
+            padding-top: 2rem;
+        }
+
+        /* --- ANIMATIONS & SCROLL EFFECTS --- */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- RESPONSIVE DESIGN --- */
+        @media (max-width: 992px) {
+            .about-grid, .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 3rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none; /* Can be expanded into hamburger menu */
+            }
+
+            .hero h1 {
+                font-size: 2.4rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="container navbar-content">
+            <a href="#" class="logo">Pretty <span>Hands</span></a>
+            <ul class="nav-links">
+                <li><a href="#o-nas">O nás</a></li>
+                <li><a href="#sluzby">Služby</a></li>
+                <li><a href="#recenzie">Recenzie</a></li>
+                <li><a href="#galeria">Galéria</a></li>
+                <li><a href="#kontakt">Kontakt</a></li>
+            </ul>
+            <a href="tel:0915504136" class="btn btn-outline" style="padding: 0.6rem 1.4rem; font-size: 0.8rem;">
+                <i class="fa-solid fa-phone"></i> 0915 504 136
+            </a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content fade-in">
+                <span class="hero-subtitle">Exkluzívne Nechtové Štúdio</span>
+                <h1>Elegancia a Dokonalosť pre Vaše Ruky</h1>
+                <p>Objavte prvotriednu manikúru a profesionálne gélové nechty v srdci Liptovského Mikuláša. Doprajte si starostlivosť, ktorú si zaslúžite.</p>
+                <div class="hero-buttons">
+                    <a href="tel:0915504136" class="btn btn-primary"><i class="fa-solid fa-calendar-check"></i> Rezervovať Termín</a>
+                    <a href="#sluzby" class="btn btn-outline">Naše Služby</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="o-nas" class="section-padding">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-image fade-in">
+                    <img src="https://images.unsplash.com/photo-1519014816548-bf5fe059798b?q=80&w=1000&auto=format&fit=crop" alt="Pretty Hands Salon Interior Placeholder">
+                    <div class="about-badge">
+                        <span class="number">5.0</span>
+                        <span class="text">Hodnotenie Zákazníkov</span>
+                    </div>
+                </div>
+                <div class="about-text fade-in">
+                    <div class="section-header" style="text-align: left; margin-bottom: 2rem;">
+                        <p>O Nášom Salóne</p>
+                        <h2>Umenie Detailu na Vašich Rukách</h2>
+                    </div>
+                    <p style="color: var(--text-muted); margin-bottom: 1.5rem;">
+                        V **Pretty Hands** veríme, me, že upravené ruky sú vizitkou každej ženskej elegancie. Sme špecializované nechtové štúdio situované priamo na Námestí osloboditeľov v Liptovskom Mikuláši.
+                    </p>
+                    <p style="color: var(--text-muted); margin-bottom: 2rem;">
+                        Spájame najnovšie trendy, precíznu techniku a prémiové produkty, aby vaše nechty boli nielen krásne, ale aj zdravé a odolné.
+                    </p>
+                    <div style="display: flex; gap: 2rem;">
+                        <div>
+                            <h4 class="text-gold" style="font-size: 1.8rem;">100%</h4>
+                            <p style="font-size: 0.85rem; color: var(--text-muted);">Spokojnosť</p>
+                        </div>
+                        <div>
+                            <h4 class="text-gold" style="font-size: 1.8rem;">Prémiové</h4>
+                            <p style="font-size: 0.85rem; color: var(--text-muted);">Materiály</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="sluzby" class="section-padding" style="background: rgba(255,255,255,0.01);">
+        <div class="container">
+            <div class="section-header fade-in">
+                <p>Naša Ponuka</p>
+                <h2>Exkluzívne Služby</h2>
+            </div>
+            <div class="services-grid">
+                <div class="service-card fade-in">
+                    <div class="service-icon"><i class="fa-solid fa-hand-sparkles"></i></div>
+                    <h3>Klasická & Luxusná Manikúra</h3>
+                    <p>Kompletná ošetrujúca starostlivosť o nechtové lôžko, úprava tvaru a výživa pokožky pre prirodzene krásne ruky.</p>
+                </div>
+                <div class="service-card fade-in">
+                    <div class="service-icon"><i class="fa-solid fa-gem"></i></div>
+                    <h3>Gélové Nechty</h3>
+                    <p>Profesionálna modelácia gélových nechtov s vysokou trvácnosťou. Elegancia vytvorená na mieru podľa vášho štýlu.</p>
+                </div>
+                <div class="service-card fade-in">
+                    <div class="service-icon"><i class="fa-solid fa-paint-brush"></i></div>
+                    <h3>Nail Art & Dizajn</h3>
+                    <p>Umelecké zdobenie nechtov, jemné línie, francúzska manikúra či moderne farebné kombinácie podľa najnovších trendov.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding">
+        <div class="container">
+            <div class="section-header fade-in">
+                <p>Prečo Navštíviť Pretty Hands</p>
+                <h2>Štandard Kvality</h2>
+            </div>
+            <div class="features-grid fade-in">
+                <div class="feature-item">
+                    <i class="fa-solid fa-pump-soap"></i>
+                    <h4>Hygiena na 1. Mieste</h4>
+                    <p>Sterilizované nástroje a čistota sú pre nás prioritou pri každej návšteve.</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fa-solid fa-award"></i>
+                    <h4>Skúsená Nechtárka</h4>
+                    <p>Precízna práca so zmyslom pre detail a dlhotrvajúci výsledok.</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <h4>Centrum Mesta</h4>
+                    <p>Pohodlná dostupnosť priamo na Námestí osloboditeľov.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="recenzie" class="section-padding" style="background: rgba(255,255,255,0.01);">
+        <div class="container">
+            <div class="section-header fade-in">
+                <p>Názory Zákazníkov</p>
+                <h2>Čo o nás hovoria</h2>
+            </div>
+            <div class="reviews-container fade-in">
+                <div class="review-card">
+                    <div class="review-stars">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="review-text">"Skvelá práca, krásne nechty 💅 šikovná nechtárka..."</p>
+                    <div class="review-author">Janka Jančušková</div>
+                    <div class="review-source">Miestny sprievodca · Recenzia z Google Maps</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="galeria" class="section-padding">
+        <div class="container">
+            <div class="section-header fade-in">
+                <p>Inšpirácia</p>
+                <h2>Ukážka Našej Práce</h2>
+            </div>
+            <div class="gallery-grid fade-in">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1632345031435-8727f6897d53?q=80&w=600&auto=format&fit=crop" alt="Gel Nails Design">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?q=80&w=600&auto=format&fit=crop" alt="Manicure Showcase">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?q=80&w=600&auto=format&fit=crop" alt="Nail Art Detail">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1519014816548-bf5fe059798b?q=80&w=600&auto=format&fit=crop" alt="Luxury Nails">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="kontakt" class="section-padding" style="background: rgba(255,255,255,0.01);">
+        <div class="container">
+            <div class="section-header fade-in">
+                <p>Kde Nás Nájdete</p>
+                <h2>Kontaktujte Nás</h2>
+            </div>
+            <div class="contact-grid fade-in">
+                <div class="contact-info">
+                    <div class="info-card">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <div>
+                            <h4>Adresa</h4>
+                            <p>Námestie osloboditeľov<br>031 01 Liptovský Mikuláš</p>
+                        </div>
+                    </div>
+                    <div class="info-card">
+                        <i class="fa-solid fa-phone"></i>
+                        <div>
+                            <h4>Telefón</h4>
+                            <p><a href="tel:0915504136">0915 504 136</a></p>
+                        </div>
+                    </div>
+                    <div class="info-card">
+                        <i class="fa-solid fa-clock"></i>
+                        <div>
+                            <h4>Otváracie Hodiny</h4>
+                            <p>Na objednávku (Telefonicky)</p>
+                        </div>
+                    </div>
+                    <a href="tel:0915504136" class="btn btn-primary text-center"><i class="fa-solid fa-calendar-alt"></i> Zavolať a Objednať sa</a>
+                </div>
+                <div class="map-wrapper">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2616.711124409605!2d19.61058231568019!3d49.08331197931006!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4715a5198d0ef5ed%3A0x8898124806a6a9b1!2sN%C3%A1mestie%20oslobodite%C4%BEov%2C%20031%2001%20Liptovsk%C3%BD%20Mikul%C3%A1%C5%A1!5e0!3m2!1ssk!2ssk!4v1680000000000!5m2!1ssk!2ssk" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <a href="#" class="logo">Pretty <span>Hands</span></a>
+                <p style="color: var(--text-muted); font-size: 0.9rem;">
+                    Námestie osloboditeľov, Liptovský Mikuláš | Tel: 0915 504 136
+                </p>
+                <div>
+                    <a href="tel:0915504136" class="btn btn-outline" style="padding: 0.5rem 1rem; font-size: 0.8rem;">Objednať sa</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Pretty Hands. Všetky práva vyhradené. Navrhnuté s dôrazom na luxus a detail.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Scroll Reveal Animation
+        document.addEventListener('DOMContentLoaded', () => {
+            const observerOptions = {
+                threshold: 0.15
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            const fadeElements = document.querySelectorAll('.fade-in');
+            fadeElements.forEach(el => observer.observe(el));
+        });
+    </script>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BeautySalon",
+      "name": "Pretty Hands",
+      "image": "https://images.unsplash.com/photo-1604654894610-df63bc536371",
+      "telephone": "0915 504 136",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Námestie osloboditeľov",
+        "addressLocality": "Liptovský Mikuláš",
+        "postalCode": "031 01",
+        "addressCountry": "SK"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 49.083312,
+        "longitude": 19.610582
+      },
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "5.0",
+        "reviewCount": "1"
+      }
+    }
+    </script>
+</body>
+</html>
